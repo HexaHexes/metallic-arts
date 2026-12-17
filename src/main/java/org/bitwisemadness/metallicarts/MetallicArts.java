@@ -1,3 +1,4 @@
+//? if neoforge {
 package org.bitwisemadness.metallicarts;
 
 import com.mojang.logging.LogUtils;
@@ -13,13 +14,14 @@ import org.slf4j.Logger;
  * milestone from that plan; the first spike is a single metal burned end to
  * end through Ability Core and Sky's Ley Lines.</p>
  */
-@Mod(MetallicArts.MOD_ID)
+@Mod(MetallicArtsConstants.MOD_ID)
 public final class MetallicArts {
 
-    public static final String MOD_ID = "metallic_arts";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MetallicArts(IEventBus modBus) {
         LOGGER.info("The Metallic Arts initialized");
     }
 }
+
+//?}

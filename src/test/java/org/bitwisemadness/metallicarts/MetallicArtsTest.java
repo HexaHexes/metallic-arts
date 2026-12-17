@@ -13,9 +13,10 @@ class MetallicArtsTest {
 
     @Test
     void modIdIsALowercasePathSegment() {
-        // MOD_ID is a compile-time constant, so referencing it does not trigger
-        // class initialization - this test needs no Minecraft runtime.
-        assertTrue(MetallicArts.MOD_ID.matches("[a-z][a-z0-9_]{2,63}"),
+        // Pins the constants holder, not the mod class: the mod classes are
+        // loader-native, this suite runs on every node, and the holder is the
+        // shared id source both publish. A compile-time constant - no runtime.
+        assertTrue(MetallicArtsConstants.MOD_ID.matches("[a-z][a-z0-9_]{2,63}"),
                 "mod id must be a lowercase resource location path segment");
     }
 }
